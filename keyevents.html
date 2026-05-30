@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box{
+            background-color: red;
+            height: 200px;
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- task1 -->
+   <!-- <input type="text" id="enter1" placeholder="enter here...">
+   <div id="output"></div> -->
+
+   <!-- task2 -->
+    <!-- <div id="msg"></div> -->
+
+
+<!-- task3 -->
+ <!-- <input type="text" id="enter2" placeholder="enter here ..."> -->
+
+ <button id="double">Dbl Click</button>
+
+ <div id="box"></div>
+ 
+ <script>
+
+ 
+    // let enterData=document.getElementById('enter1');
+    // let output=document.getElementById('output');
+    // enterData.addEventListener('keyup',()=>{
+    //     output.innerHTML=enterData.value;
+    // })
+
+    // <!-- let msgData=document.getElementById('msg')
+    // document.addEventListener('keyup',(e)=>{
+    //     document.getElementById('msg').innerHTML=e.key;
+    // }) -->
+
+    // let enterData1=document.getElementById('enter2');
+    // enterData1.addEventListener('keyup',(e)=>{
+    //     if(e.key=='Enter')
+    //     {
+    //         alert(`the entered data is ${enterData1.value}`);
+    //     }
+    // })
+
+    let dblClick=document.getElementById('double');
+    dblClick.addEventListener('dblclick',()=>{
+        alert('user double clicked')
+    })
+
+
+    let box=document.getElementById('box')
+    box.addEventListener('mouseout',()=>{
+        box.style.background="green"
+    })
+    box.addEventListener('mouseover',()=>{
+        box.style.background="yellow"
+    })
+   </script>
+   
+   
+
+</body>
+</html>

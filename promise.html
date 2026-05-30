@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>open console</h3>
+
+<script>
+
+console.log("start");
+
+
+let p = new Promise(function(res, rej) {
+    let ok = true;
+
+    if (ok) {
+        res("success");
+    } else {
+        rej("fail");
+    }
+});
+
+p.then(x => console.log(x))
+ .catch(y => console.log(y));
+
+
+let p1 = new Promise(function(res) {
+    setTimeout(function() {
+        res("data after 2 sec");
+    }, 2000);
+});
+
+p1.then(x => console.log(x));
+
+
+function getData() {
+    return new Promise(function(res) {
+        setTimeout(function() {
+            res("data loaded");
+        }, 3000);
+    });
+}
+
+
+async function show() {
+    let r = await getData();
+    console.log(r);
+}
+
+show();
+
+
+async function test() {
+    let p2 = new Promise(function(res) {
+        res("done");
+    });
+
+    let r = await p2;
+    console.log(r);
+}
+
+test();
+
+
+async function check() {
+    try {
+        let p3 = new Promise(function(res, rej) {
+            rej("error");
+        });
+
+        let r = await p3;
+        console.log(r);
+    } catch(e) {
+        console.log(e);
+    }
+}
+
+check();
+
+
+console.log("end");
+
+</script>
+
+</body>
+</html>
